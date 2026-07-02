@@ -1,0 +1,4 @@
+GET api/products # Список товаров
+GET api/products/{id} # Определенный товар по  id
+GET api/categories # Категории товаров
+POST api/orders  # Создание заказа

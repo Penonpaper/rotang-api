@@ -1,0 +1,6 @@
+POST /admin/login # Авторизация
+POST /admin/products # Добавление товара
+PUT /admin/products{id} # Редактирование товара
+DELETE /admin/products{id} # Удаление товара
+GET /admin/orders # Список заказов
+PUT /admin/order{id} # Изменение статуса заказа

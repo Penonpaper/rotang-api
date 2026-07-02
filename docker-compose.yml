@@ -1,0 +1,23 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: rotang_db
+    environment:
+      POSTGRES_USER: rotang_user      # Этот пользователь будет создан автоматически
+      POSTGRES_PASSWORD: rotang_pass  # Пароль для пользователя
+      POSTGRES_DB: rotang_db          # Эта БД будет создана автоматически
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rotang_user"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

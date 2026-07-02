@@ -1,0 +1,27 @@
+CREATE TABLE IF NOT EXISTS Products(
+    id SERIAL PRIMARY KEY,
+    price INT NOT NULL,
+    category_id INT NOT NULL REFERENCES Category(id) ON DELETE RESTRICT,
+    name VARCHAR(255) NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE    
+    quantity VARCHAR(255) NOT NULL
+)
+CREATE TABLE IF NOT EXISTS Categories(
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE
+)
+CREATE TABLE IF NOT EXISTS Order(
+    id SERIAL PRIMARY KEY,
+    user VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'active', -- active, completed, abandoned
+    number VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
+)
+CREATE TABLE IF NOT EXISTS Order_items(
+    id SERIAL PRIMARY KEY,
+    order_id INT NOT NULL REFERENCES Order(id) ON DELETE RESTRICT,
+    product_id INT NOT NULL REFERENCES Products(id),
+    quantity INT NOT NULL
+)
